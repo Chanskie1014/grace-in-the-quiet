@@ -1,0 +1,50 @@
+:focus-visible {
+    outline: 3px solid #9caf88;
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #d8a7a0;
+    color: #2f2a24;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+    color: #1c3329;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+    margin-top: 1rem;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.5rem;
+}
+
+.prose ul {
+    list-style: disc;
+}
+
+.prose ol {
+    list-style: decimal;
+}
+
+.prose a {
+    color: #065f46;
+    text-decoration: underline;
+}
+
+.prose blockquote {
+    border-left: 4px solid #9caf88;
+    color: #57534e;
+    padding-left: 1rem;
+}
