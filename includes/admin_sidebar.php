@@ -20,23 +20,39 @@ $adminNavItems = [
     'settings' => ['label' => 'Site Settings', 'href' => base_url('admin/settings/index.php')],
 ];
 ?>
-<aside class="border-b border-stone-200 bg-white lg:min-h-screen lg:w-72 lg:border-b-0 lg:border-r">
-    <div class="flex items-center justify-between px-5 py-5 lg:block">
+<div class="admin-mobile-bar border-b border-stone-200 bg-white px-4 py-3 lg:hidden">
+    <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-200 text-stone-700"
+        data-admin-menu-button
+        aria-controls="admin-sidebar"
+        aria-expanded="false"
+    >
+        <span class="sr-only">Open admin navigation</span>
+        <span class="block h-0.5 w-5 bg-current"></span>
+    </button>
+    <a class="text-base font-semibold text-emerald-900" href="<?= e(base_url('admin/dashboard.php')); ?>">
+        Grace Admin
+    </a>
+</div>
+<div class="admin-sidebar-overlay lg:hidden" data-admin-overlay></div>
+<aside id="admin-sidebar" class="admin-sidebar border-r border-stone-200 bg-white" data-admin-sidebar>
+    <div class="flex items-center justify-between px-5 py-5">
         <a class="block text-lg font-semibold text-emerald-900" href="<?= e(base_url('admin/dashboard.php')); ?>">
             Grace Admin
         </a>
         <button
             type="button"
             class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-200 text-stone-700 lg:hidden"
-            data-admin-menu-button
-            aria-controls="admin-menu"
+            data-admin-menu-close
+            aria-controls="admin-sidebar"
             aria-expanded="false"
         >
-            <span class="sr-only">Open admin navigation</span>
+            <span class="sr-only">Close admin navigation</span>
             <span class="block h-0.5 w-5 bg-current"></span>
         </button>
     </div>
-    <nav id="admin-menu" class="hidden px-3 pb-5 lg:block" data-admin-menu aria-label="Admin navigation">
+    <nav class="px-3 pb-5" aria-label="Admin navigation">
         <div class="space-y-1">
             <?php foreach ($adminNavItems as $key => $item): ?>
                 <a class="block rounded-md px-3 py-2 text-sm font-medium <?= e(active_class($key, $currentPage)); ?>" href="<?= e($item['href']); ?>">

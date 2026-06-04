@@ -45,9 +45,6 @@ $navItems = [
                         <?= e($item['label']); ?>
                     </a>
                 <?php endforeach; ?>
-                <a class="rounded-md bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900" href="<?= e(base_url('admin/login.php')); ?>">
-                    Admin
-                </a>
             </div>
         </div>
     </nav>

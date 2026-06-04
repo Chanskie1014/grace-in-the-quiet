@@ -16,4 +16,4 @@ $admin = current_admin();
     <link rel="stylesheet" href="<?= e(base_url('assets/css/styles.css')); ?>">
 </head>
 <body class="min-h-screen bg-[#f8f5ef] text-stone-800 antialiased">
-<div class="min-h-screen lg:flex">
+<div class="admin-layout">

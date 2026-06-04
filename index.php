@@ -336,8 +336,7 @@ require_once __DIR__ . '/includes/navbar.php';
     <section class="bg-[#fbf8f3]">
         <div class="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-2 md:py-16">
             <article class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
-                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#9b6f68]">Donation CTA</p>
-                <h2 class="mt-3 text-2xl font-semibold text-stone-950">Support Bibles, resources, and healing materials</h2>
+                <h2 class="text-2xl font-semibold text-stone-950">Support Bibles, resources, and healing materials</h2>
                 <p class="mt-4 text-sm leading-7 text-stone-600"><?= e($donationMessage); ?></p>
                 <a class="mt-6 inline-flex justify-center rounded-md bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900" href="<?= e(base_url('donate.php')); ?>">
                     Support the Ministry
@@ -345,8 +344,7 @@ require_once __DIR__ . '/includes/navbar.php';
             </article>
 
             <article class="rounded-lg border border-stone-200 bg-[#e8efe3] p-6 shadow-sm">
-                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-900">Prayer CTA</p>
-                <h2 class="mt-3 text-2xl font-semibold text-stone-950">Let us pray with you</h2>
+                <h2 class="text-2xl font-semibold text-stone-950">Let us pray with you</h2>
                 <p class="mt-4 text-sm leading-7 text-stone-700">
                     Share what you are carrying. You can send a prayer request with your name or submit it anonymously.
                 </p>

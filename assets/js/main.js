@@ -10,12 +10,43 @@ if (mobileMenuButton && mobileMenu) {
 }
 
 const adminMenuButton = document.querySelector('[data-admin-menu-button]');
-const adminMenu = document.querySelector('[data-admin-menu]');
+const adminMenuClose = document.querySelector('[data-admin-menu-close]');
+const adminSidebar = document.querySelector('[data-admin-sidebar]');
+const adminOverlay = document.querySelector('[data-admin-overlay]');
 
-if (adminMenuButton && adminMenu) {
+if (adminMenuButton && adminSidebar && adminOverlay) {
+    const setAdminMenuOpen = (isOpen) => {
+        adminMenuButton.setAttribute('aria-expanded', String(isOpen));
+
+        if (adminMenuClose) {
+            adminMenuClose.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        adminSidebar.classList.toggle('is-open', isOpen);
+        adminOverlay.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('admin-menu-open', isOpen);
+    };
+
     adminMenuButton.addEventListener('click', () => {
         const isOpen = adminMenuButton.getAttribute('aria-expanded') === 'true';
-        adminMenuButton.setAttribute('aria-expanded', String(!isOpen));
-        adminMenu.classList.toggle('hidden');
+        setAdminMenuOpen(!isOpen);
+    });
+
+    adminOverlay.addEventListener('click', () => setAdminMenuOpen(false));
+
+    if (adminMenuClose) {
+        adminMenuClose.addEventListener('click', () => setAdminMenuOpen(false));
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            setAdminMenuOpen(false);
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+            setAdminMenuOpen(false);
+        }
     });
 }
